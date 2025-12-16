@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Login Plant AI</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --background: #f5faf6;
+        --foreground: #1a2e1f;
+        --card: #ffffff;
+        --card-foreground: #1a2e1f;
+        --primary: #22c55e;
+        --primary-foreground: #ffffff;
+        --secondary: #e8f5ec;
+        --secondary-foreground: #2d4a35;
+        --muted: #f0f7f2;
+        --muted-foreground: #5a7a62;
+        --accent: #c7e8d0;
+        --accent-foreground: #1a3d24;
+        --destructive: #ef4444;
+        --destructive-foreground: #ffffff;
+        --border: #d4e8da;
+        --input: #e8f5ec;
+        --ring: #22c55e;
+        --radius: 0.75rem;
+        --sidebar-bg: #f0f7f2;
+        --sidebar-border: #d4e8da;
+      }
+
+      body {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background: var(--background);
+        padding: 20px;
+        color: var(--foreground);
+      }
+
+      .container {
+        display: flex;
+        width: 800px;
+        min-height: 450px;
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(34, 197, 94, 0.2);
+        border: 1px solid var(--border);
+        background: var(--card);
+      }
+
+      .login-section {
+        flex: 1;
+        padding: 40px;
+        background: var(--background);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        color: var(--foreground);
+      }
+
+      .logo {
+        margin-bottom: 30px;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+        cursor: pointer;
+      }
+
+      .logo-link {
+        text-decoration: none;
+        color: inherit;
+        display: inline-block;
+      }
+
+      .logo h1 {
+        color: var(--primary);
+        font-size: 38px;
+        letter-spacing: 2px;
+        font-weight: bold;
+        text-shadow: 0 0 10px var(--primary);
+      }
+
+      .logo p {
+        color: var(--muted-foreground);
+        font-size: 14px;
+        text-align: center;
+        margin-top: 5px;
+      }
+
+      .form-group {
+        width: 100%;
+
+        margin-bottom: 20px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--muted-foreground);
+        font-size: 14px;
+      }
+
+      .input-field {
+        position: relative;
+
+        width: 100%;
+      }
+
+      .input-field i {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--primary);
+      }
+
+      /* Ikon mata khusus – paksa ke kanan */
+      .input-field i.toggle-password {
+        left: auto; /* MATIKAN aturan kiri */
+        right: 15px; /* PINDAH ke kanan */
+        cursor: pointer;
+        z-index: 10;
+      }
+
+      .input-field input {
+        width: 100%;
+        padding: 12px 15px 12px 40px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        outline: none;
+        font-size: 16px;
+        transition: all 0.3s;
+        background-color: var(--input);
+        color: var(--foreground);
+      }
+
+      .input-field input:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+      }
+
+      .checkbox-container {
+        display: flex;
+
+        justify-content: space-between;
+
+        align-items: center;
+
+        width: 100%;
+
+        margin-bottom: 20px;
+      }
+
+      .remember-me {
+        display: flex;
+        align-items: center;
+        color: var(--muted-foreground);
+      }
+
+      .remember-me input {
+        margin-right: 8px;
+      }
+
+      .forgot-password {
+        color: var(--primary);
+        text-decoration: none;
+        font-size: 14px;
+      }
+
+      .forgot-password:hover {
+        text-decoration: underline;
+        text-shadow: 0 0 5px var(--primary);
+      }
+
+      .login-button {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        background: var(--primary);
+        color: var(--primary-foreground);
+        font-size: 18px;
+        font-weight: bold;
+        border-radius: var(--radius);
+        cursor: pointer;
+        transition: 0.3s;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .login-button:hover {
+        background: var(--accent);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+      }
+
+      .login-button:active {
+        transform: translateY(0);
+      }
+
+      .alternative-login {
+        text-align: center;
+
+        width: 100%;
+      }
+
+      .alternative-login p {
+        color: var(--muted-foreground);
+        margin-bottom: 15px;
+        position: relative;
+      }
+
+      .alternative-login p::before,
+      .alternative-login p::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        width: 30%;
+        height: 1px;
+        background-color: var(--border);
+      }
+
+      .alternative-login p::before {
+        left: 0;
+      }
+
+      .alternative-login p::after {
+        right: 0;
+      }
+
+      .social-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .social-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--muted);
+        transition: 0.3s;
+        cursor: pointer;
+        color: var(--primary);
+        border: 1px solid var(--border);
+      }
+
+      .social-button:hover {
+        background: var(--secondary);
+        transform: translateY(-2px);
+        box-shadow: 0 0 10px rgba(34, 197, 94, 0.4);
+      }
+
+      .fingerprint-section {
+        flex: 1;
+        background: linear-gradient(135deg, var(--secondary), var(--accent));
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        color: var(--foreground);
+        padding: 40px;
+        position: relative;
+      }
+
+      /* Matrix Rain Effect */
+
+      .fingerprint-section::before {
+        content: "";
+
+        position: absolute;
+
+        top: 0;
+
+        left: 0;
+
+        width: 100%;
+
+        height: 100%;
+
+        background: linear-gradient(
+          to bottom,
+          rgba(0, 20, 0, 0.9),
+          rgba(0, 10, 0, 0.95)
+        );
+
+        opacity: 0.3;
+      }
+
+      .fingerprint-title {
+        text-align: center;
+
+        margin-bottom: 30px;
+
+        z-index: 1;
+      }
+
+      .fingerprint-title h2 {
+        font-size: 24px;
+
+        margin-bottom: 10px;
+
+        color: #0f0;
+
+        text-shadow: 0 0 5px #0f0;
+      }
+
+      .fingerprint-title p {
+        font-size: 14px;
+
+        opacity: 0.8;
+      }
+
+      .fingerprint-box {
+        width: 150px;
+
+        height: 150px;
+
+        border-radius: 50%;
+
+        background: rgba(0, 255, 0, 0.1);
+
+        display: flex;
+
+        justify-content: center;
+
+        align-items: center;
+
+        position: relative;
+
+        cursor: pointer;
+
+        margin-bottom: 30px;
+
+        z-index: 1;
+
+        border: 1px solid #0a0;
+      }
+
+      .fingerprint-box::before {
+        content: "";
+
+        width: 120px;
+
+        height: 120px;
+
+        background: rgba(0, 255, 0, 0.08);
+
+        border-radius: 50%;
+
+        position: absolute;
+
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+
+          opacity: 1;
+        }
+
+        100% {
+          transform: scale(1.5);
+
+          opacity: 0;
+        }
+      }
+
+      .fingerprint-icon {
+        width: 80px;
+
+        height: 80px;
+
+        background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="%2300ff00" d="M256 64C150 64 64 150 64 256s86 192 192 192 192-86 192-192S362 64 256 64zM96 256c0-88.4 71.6-160 160-160 37.8 0 72.6 13.1 100.1 35.1-42.6 15.3-96.6 48.1-137.2 88.7-46.3 46.3-79.9 118.4-87.6 169-21.8-27.4-35.2-62.1-35.3-99.8zm128 144c-44.1 0-80-35.9-80-80 0-8.8-7.2-16-16-16s-16 7.2-16 16c0 61.8 50.2 112 112 112 8.8 0 16-7.2 16-16s-7.2-16-16-16zm60.1-124.5c-1.8 0-3.5.5-5.1 1.5-10.3 6.4-21.7 9.9-33.6 9.9-35.2 0-64-28.8-64-64 0-17.3 7-33.4 19.5-45.5 4.7-4.6 5.4-11.5 2.3-16.7-.4-.8-.9-1.5-1.7-2.2-2.8-2.8-7.2-3.4-10.7-1.6-17.7 9.1-32.2 23.9-42.3 42.4-14.6 27-18.1 60.9-8.9 88.6 13.8 41.4 55.1 69.2 100.8 69.2 12.3 0 24.2-2.1 35.5-6.1 5.1-1.8 8.4-6.7 8.4-12.1 0-7.1-5.7-12.9-12.9-12.9z"/></svg>');
+
+        background-size: contain;
+
+        background-repeat: no-repeat;
+
+        background-position: center;
+
+        z-index: 1;
+      }
+
+      .fingerprint-instruction {
+        text-align: center;
+
+        font-size: 14px;
+
+        opacity: 0.9;
+
+        z-index: 1;
+      }
+
+      .signup-link {
+        margin-top: 20px;
+
+        text-align: center;
+
+        z-index: 1;
+      }
+
+      .signup-link a {
+        color: #0f0;
+
+        text-decoration: none;
+
+        font-weight: bold;
+      }
+
+      .signup-link a:hover {
+        text-decoration: underline;
+
+        text-shadow: 0 0 5px #0f0;
+      }
+
+      /* Responsive Design */
+
+      @media (max-width: 768px) {
+        .container {
+          flex-direction: column;
+
+          width: 100%;
+        }
+
+        .fingerprint-section {
+          padding: 30px;
+        }
+      }
+
+      /* Matrix code rain animation */
+
+      .matrix-code {
+        position: absolute;
+
+        top: 0;
+
+        left: 0;
+
+        width: 100%;
+
+        height: 100%;
+
+        pointer-events: none;
+
+        z-index: 0;
+
+        overflow: hidden;
+      }
+
+      .code-column {
+        position: absolute;
+
+        top: -100px;
+
+        font-size: 12px;
+
+        color: #0f0;
+
+        text-shadow: 0 0 5px #0f0;
+
+        white-space: nowrap;
+
+        opacity: 0.7;
+
+        animation: codeRain linear infinite;
+      }
+
+      @keyframes codeRain {
+        0% {
+          transform: translateY(-100px);
+        }
+
+        100% {
+          transform: translateY(450px);
+        }
+      }
+
+      #canvas3d {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .logo-icon {
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 0.75rem;
+        background: var(--primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .logo-icon .leaf-icon {
+        width: 1.5rem;
+        height: 1.5rem;
+        color: var(--primary-foreground);
+        position: relative;
+        z-index: 1;
+      }
+
+      .animate-glow-pulse {
+        animation: glow-pulse 2s ease-in-out infinite;
+      }
+
+      .light-button.google button.bt.google {
+        position: relative;
+
+        display: flex;
+        align-items: flex-end;
+        outline: none;
+        background: none;
+        border: none;
+        cursor: pointer;
+      }
+
+      .light-button.google button.bt.google .button-holder.google {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 40px;
+        width: 40px;
+        background-color: var(--input);
+        border-radius: 50%;
+        color: var(--input);
+        transition: 300ms;
+        outline: 1px solid var(--border);
+        outline-offset: 20;
+      }
+
+      .light-button.google button.bt .button-holder.google svg {
+        height: 25px;
+        fill: #bdbcbc;
+        transition: 300ms ease;
+      }
+
+      .light-button.google
+        button.bt:hover
+        .button-holder.google
+        svg
+        path:nth-child(1) {
+        fill: #ea4335;
+      }
+      .light-button.google
+        button.bt:hover
+        .button-holder.google
+        svg
+        path:nth-child(2) {
+        fill: #4285f4;
+      }
+      .light-button.google
+        button.bt:hover
+        .button-holder.google
+        svg
+        path:nth-child(3) {
+        fill: #34a853;
+      }
+      .light-button.google
+        button.bt:hover
+        .button-holder.google
+        svg
+        path:nth-child(4) {
+        fill: #fbbc05;
+      }
+
+      .light-button.google button.bt.google .light-holder.google {
+        position: absolute;
+        bottom: -20px;
+        width: 40px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .light-button.google button.bt.google .light-holder.google .dot.google {
+        position: absolute;
+        top: 0;
+        width: 10px;
+        height: 10px;
+        background-color: #bdbcbc;
+        outline: 1px solid var(--border);
+        border-radius: 10px;
+        z-index: 2;
+      }
+
+      .light-button.google button.bt.google .light-holder.google .light.google {
+        position: absolute;
+        top: -75px;
+        width: 200px;
+        height: 115px;
+        clip-path: polygon(50% 75%, 30% 0%, 70% 0%);
+        background: transparent;
+      }
+
+      .light-button.google button.bt.google:hover .button-holder.google svg {
+        fill: url(#googleGradient);
+      }
+
+      .light-button.google button.bt.google:hover .button-holder.google {
+        position: relative;
+        border-radius: 50%;
+        outline: none;
+      }
+      .light-button.google button.bt.google:hover .button-holder.google::after {
+        content: "";
+        position: absolute;
+        inset: -2px; /* jarak offset outline */
+        border-radius: 50%;
+        background: linear-gradient(
+          135deg,
+          #4285f4 0%,
+          #db4437 33%,
+          #f4b400 66%,
+          #0f9d58 100%
+        );
+        z-index: -1;
+      }
+      .light-button.google
+        button.bt.google:hover
+        .light-holder.google
+        .light.google {
+        background: rgb(255, 255, 255);
+        background: linear-gradient(
+          to bottom,
+          transparent,
+          rgba(66, 133, 244, 0.15),
+          rgba(219, 67, 55, 0.25),
+          rgba(244, 180, 0, 0.35),
+          rgba(15, 157, 88, 0.6)
+        );
+      }
+
+      .light-button button.bt {
+        position: relative;
+
+        display: flex;
+        align-items: flex-end;
+        outline: none;
+        background: none;
+        border: none;
+        cursor: pointer;
+      }
+
+      .light-button button.bt .button-holder {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 40px;
+        width: 40px;
+        background-color: var(--input);
+        border-radius: 50%;
+        color: var(--input);
+        transition: 300ms;
+        outline: 1px solid var(--border);
+        outline-offset: 20;
+      }
+
+      .light-button button.bt .button-holder svg {
+        height: 25px;
+        fill: #bdbcbc;
+        transition: 300ms;
+      }
+
+      .light-button button.bt .light-holder {
+        position: absolute;
+        bottom: -20px;
+        width: 40px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .light-button button.bt .light-holder .dot {
+        position: absolute;
+        top: 0;
+        width: 10px;
+        height: 10px;
+        background-color: #bdbcbc;
+        border-radius: 10px;
+        z-index: 2;
+      }
+
+      .light-button button.bt .light-holder .light {
+        position: absolute;
+        top: -75px;
+        width: 200px;
+        height: 115px;
+        clip-path: polygon(50% 75%, 30% 0%, 70% 0%);
+        background: transparent;
+      }
+
+      .light-button button.bt:hover .button-holder svg {
+        fill: rgba(88, 101, 242, 1);
+      }
+
+      .light-button button.bt:hover .button-holder {
+        color: rgba(88, 101, 242, 1);
+        outline: rgba(88, 101, 242, 1) 2px solid;
+        outline-offset: 2px;
+      }
+
+      .light-button button.bt:hover .light-holder .light {
+        background: rgb(255, 255, 255);
+        background: linear-gradient(
+          to bottom,
+          transparent,
+          rgba(66, 133, 244, 0.15),
+          rgba(219, 67, 55, 0.25),
+          rgba(244, 180, 0, 0.35),
+          rgba(15, 157, 88, 0.6)
+        );
+      }
+
+      .light-button.apple button.bt.apple {
+        position: relative;
+
+        display: flex;
+        align-items: flex-end;
+        outline: none;
+        background: none;
+        border: none;
+        cursor: pointer;
+      }
+
+      .light-button.apple button.bt.apple .button-holder.apple {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 40px;
+        width: 40px;
+        background-color: var(--input);
+        border-radius: 50%;
+        color: var(--input);
+        transition: 300ms;
+        outline: 1px solid var(--border);
+        outline-offset: 20;
+      }
+
+      .light-button.apple button.bt .button-holder.apple svg {
+        height: 25px;
+        fill: #bdbcbc;
+        transition: 300ms;
+      }
+
+      .light-button.apple button.bt.apple .light-holder.apple {
+        position: absolute;
+        bottom: -20px;
+        width: 40px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .light-button.apple button.bt.apple .light-holder.apple .dot.apple {
+        position: absolute;
+        top: 0;
+        width: 10px;
+        height: 10px;
+        background-color: #bdbcbc;
+        border-radius: 10px;
+        z-index: 2;
+      }
+
+      .light-button.apple button.bt.apple .light-holder.apple .light.apple {
+        position: absolute;
+        top: -75px;
+        width: 200px;
+        height: 115px;
+        clip-path: polygon(50% 75%, 30% 0%, 70% 0%);
+        background: transparent;
+      }
+
+      .light-button.apple button.bt.apple:hover .button-holder.apple svg {
+        fill: #0a0a0a;
+      }
+
+      .light-button.apple button.bt.apple:hover .button-holder.apple {
+        color: #0a0a0a;
+        outline: #0a0a0a 2px solid;
+        outline-offset: 2px;
+      }
+      .light-button.apple button.bt.apple:hover .light-holder.apple .light {
+        background: linear-gradient(
+          to bottom,
+          rgba(10, 10, 10, 0),
+          rgba(10, 10, 10, 0.1),
+          rgba(10, 10, 10, 0.6),
+          rgba(10, 10, 10, 0.9),
+          transparent
+        );
+      }
+
+      /* ===== Eye Toggle – Premium Animation ===== */
+      .toggle-password {
+        position: absolute;
+        left: 14px;
+        cursor: pointer;
+        color: #777;
+        transition: color 0.25s ease;
+        overflow: hidden;
+      }
+
+      .toggle-password:hover {
+        color: #0a0a0a;
+      }
+
+      /* Eye blink */
+      .toggle-password.blink {
+        animation: eyeBlink 0.35s ease;
+      }
+
+      @keyframes eyeBlink {
+        0% {
+          transform: scaleY(1);
+        }
+        45% {
+          transform: scaleY(0.1);
+        }
+        100% {
+          transform: scaleY(1);
+        }
+      }
+
+      /* Input wave reveal */
+      .input-field {
+        position: relative;
+      }
+
+      .input-field::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          120deg,
+          transparent 30%,
+          rgba(10, 10, 10, 0.15),
+          transparent 70%
+        );
+        transform: translateX(-120%);
+        pointer-events: none;
+      }
+
+      .input-field.reveal::after {
+        animation: revealWave 0.6s ease forwards;
+      }
+
+      @keyframes revealWave {
+        to {
+          transform: translateX(120%);
+        }
+      }
+
+      /* Soft trace */
+      .input-field.reveal input {
+        box-shadow: 0 0 0 2px rgba(10, 10, 10, 0.2);
+        transition: box-shadow 0.6s ease;
+      }
+
+      /* Icon mata di kanan */
+      .input-field .toggle-password {
+        position: absolute;
+        right: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        cursor: pointer;
+        z-index: 3;
+      }
+
+      .input-field input {
+        padding-right: 45px;
+      }
+
+      .switch-auth {
+        margin-bottom: 20px;
+        font-size: 14px;
+        color: var(--muted-foreground);
+        text-align: center;
+      }
+
+      .switch-auth a {
+        margin-left: 6px;
+        color: #0a0a0a; /* Apple dark */
+        font-weight: 600;
+        text-decoration: none;
+        position: relative;
+      }
+
+      .switch-auth a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -2px;
+        width: 100%;
+        height: 1px;
+        background: #0a0a0a;
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform 0.3s ease;
+      }
+
+      .switch-auth a:hover::after {
+        transform: scaleX(1);
+        transform-origin: left;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="login-section">
+        <a href="index.html" class="logo-link">
+          <div class="logo">
+            <div class="logo-icon animate-glow-pulse">
+              <svg
+                class="leaf-icon animate-leaf-sway"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"
+                ></path>
+                <path
+                  d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"
+                ></path>
+              </svg>
+              <div class="shimmer-overlay animate-shimmer"></div>
+            </div>
+            <div class="logo-text">
+              <h2 class="gradient-text">Plant AI</h2>
+              <p class="tagline animate-fade-in">Ahli Botani Digital Anda</p>
+            </div>
+          </div>
+        </a>
+
+        <form id="login-form">
+          <div class="form-group">
+            <label for="username">Username</label>
+
+            <div class="input-field">
+              <i class="fas fa-user"></i>
+
+              <input
+                type="text"
+                id="username"
+                placeholder="Enter your username"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="input-field">
+              <i class="fas fa-lock"></i>
+              <input
+                type="password"
+                id="password"
+                placeholder="Create a password"
+              />
+              <i class="fas fa-eye toggle-password" data-target="password"></i>
+            </div>
+          </div>
+
+          <div class="checkbox-container">
+            <div class="remember-me">
+              <input type="checkbox" id="remember" />
+
+              <label for="remember">Remember me</label>
+            </div>
+
+            <a href="#" class="forgot-password">Forgot Password?</a>
+          </div>
+
+          <button type="submit" class="login-button">Login</button>
+
+          <div class="switch-auth">
+            <span>Belum punya akun?</span>
+            <a href="register.html" id="go-register">Register</a>
+          </div>
+
+          <div class="alternative-login">
+            <p>Or login with</p>
+
+            <div class="social-buttons">
+              <div class="social-button google">
+                <div class="light-button google">
+                  <button class="bt google">
+                    <div class="light-holder google">
+                      <div class="dot google"></div>
+                      <div class="light google"></div>
+                    </div>
+                    <div class="button-holder google">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 48 48"
+                      >
+                        <path
+                          d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.68 30.47.5 24 .5 14.9.5 6.93 5.96 3.32 13.98l7.98 6.19C13.43 13.23 18.3 9.5 24 9.5z"
+                        />
+                        <path
+                          d="M46.14 24.5c0-1.57-.15-3.08-.38-4.5H24v9h12.65c-.57 2.92-2.18 5.38-4.64 7.03l7.34 5.72c4.29-3.96 6.79-9.83 6.79-17.25z"
+                        />
+                        <path
+                          d="M11.3 27.03c-.57-1.71-.9-3.54-.9-5.53s.34-3.82.95-5.53l-7.98-6.19C1.17 13.04 0 18.32 0 23.5c0 5.18 1.17 10.46 3.37 14.72l7.93-6.19z"
+                        />
+                        <path
+                          d="M24 47.5c6.48 0 11.64-2.15 15.52-5.86l-7.34-5.72c-2.04 1.42-4.71 2.3-8.18 2.3-5.7 0-10.57-3.73-12.7-9.16l-7.93 6.19C6.93 41.04 14.9 47.5 24 47.5z"
+                        />
+                      </svg>
+                    </div>
+                  </button>
+                </div>
+              </div>
+
+              <div class="social-button">
+                <div class="light-button">
+                  <button class="bt">
+                    <div class="light-holder">
+                      <div class="dot"></div>
+                      <div class="light"></div>
+                    </div>
+                    <div class="button-holder">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        role="img"
+                        fill="currentColor"
+                      >
+                        <path
+                          d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 
+                          3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 
+                          0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61 
+                          -.546-1.387-1.333-1.757-1.333-1.757-1.089-.745.084-.73.084-.73 
+                          1.205.084 1.84 1.237 1.84 1.237 1.07 1.834 2.809 1.304 3.495.997 
+                          .108-.776.418-1.305.762-1.605-2.665-.3-5.466-1.334-5.466-5.93 
+                          0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 
+                          0 0 1.005-.322 3.3 1.23a11.48 11.48 0 013.003-.404 
+                          c1.02.005 2.045.138 3.003.404 2.28-1.552 3.285-1.23 3.285-1.23 
+                          .645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 
+                          0 4.61-2.805 5.625-5.475 5.92.43.372.81 1.096.81 2.22 
+                          0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57 
+                          C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                        />
+                      </svg>
+                    </div>
+                  </button>
+                </div>
+              </div>
+
+              <div class="social-button apple">
+                <div class="light-button apple">
+                  <button class="bt apple">
+                    <div class="light-holder apple">
+                      <div class="dot apple"></div>
+                      <div class="light apple"></div>
+                    </div>
+                    <div class="button-holder apple">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        role="img"
+                        fill="currentColor"
+                      >
+                        <path
+                          d="M16.365 1.43c0 1.14-.416 2.08-1.25 2.82-.99.87-2.19 1.38-3.54 1.27-.08-1.09.45-2.12 1.19-2.9.82-.87 2.22-1.51 3.6-1.52zm3.58 17.03c-.46 1.06-.68 1.54-1.27 2.48-.83 1.32-2 2.96-3.45 2.98-1.29.02-1.62-.85-3.35-.85-1.73 0-2.1.83-3.38.87-1.42.05-2.51-1.47-3.34-2.78-2.33-3.58-2.57-7.78-1.14-10.03 1.01-1.6 2.6-2.54 4.08-2.54 1.46 0 2.38.87 3.59.87 1.17 0 1.88-.88 3.57-.88 1.32 0 2.71.73 3.7 1.99-3.26 1.79-2.73 6.51.99 7.89z"
+                        />
+                      </svg>
+                    </div>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="fingerprint-section">
+        <canvas id="canvas3d"></canvas>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Form validation
+
+        const loginForm = document.getElementById("login-form");
+
+        const usernameInput = document.getElementById("username");
+
+        const passwordInput = document.getElementById("password");
+
+        loginForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          let isValid = true;
+
+          if (!usernameInput.value.trim()) {
+            isValid = false;
+
+            highlightError(usernameInput);
+          } else {
+            removeError(usernameInput);
+          }
+
+          if (!passwordInput.value.trim()) {
+            isValid = false;
+
+            highlightError(passwordInput);
+          } else {
+            removeError(passwordInput);
+          }
+
+          if (isValid) {
+            // Show login success message
+
+            alert("Login successful!");
+
+            // In a real app, you would send the credentials to your server here
+          }
+        });
+
+        function highlightError(input) {
+          input.style.borderColor = "#0f0";
+
+          input.style.boxShadow = "0 0 0 3px rgba(0, 255, 0, 0.2)";
+        }
+
+        function removeError(input) {
+          input.style.borderColor = "#0a0";
+
+          input.style.boxShadow = "none";
+        }
+
+        // Fingerprint login animation
+
+        const fingerprintLogin = document.getElementById("fingerprint-login");
+
+        fingerprintLogin.addEventListener("click", function () {
+          this.style.transform = "scale(0.95)";
+
+          setTimeout(() => {
+            this.style.transform = "scale(1)";
+
+            // Simulate fingerprint scanning
+
+            setTimeout(() => {
+              this.style.backgroundColor = "rgba(0, 255, 0, 0.3)";
+
+              // Show login success message
+
+              setTimeout(() => {
+                alert("Biometric authentication successful!");
+
+                // In a real app, you would authenticate with a server here
+              }, 1000);
+            }, 1500);
+          }, 200);
+        });
+
+        // Matrix rain effect
+
+        function createMatrixRain() {
+          const matrixContainer = document.getElementById("matrix-code");
+
+          const containerWidth = matrixContainer.offsetWidth;
+
+          const containerHeight = matrixContainer.offsetHeight;
+
+          const characterSet =
+            "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$+-*/=%\"'#&_(),.;:?!\\|{}<>[]^~";
+
+          // Create columns
+
+          for (let i = 0; i < 30; i++) {
+            const column = document.createElement("div");
+
+            column.className = "code-column";
+
+            column.style.left = Math.random() * containerWidth + "px";
+
+            column.style.animationDuration = 3 + Math.random() * 5 + "s";
+
+            // Create random characters
+
+            const columnLength = 10 + Math.floor(Math.random() * 15);
+
+            let columnContent = "";
+
+            for (let j = 0; j < columnLength; j++) {
+              columnContent +=
+                characterSet.charAt(
+                  Math.floor(Math.random() * characterSet.length)
+                ) + "<br>";
+            }
+
+            column.innerHTML = columnContent;
+
+            matrixContainer.appendChild(column);
+          }
+        }
+
+        // Initialize matrix effect
+
+        createMatrixRain();
+      });
+
+      document.querySelectorAll(".toggle-password").forEach((icon) => {
+        icon.addEventListener("click", function () {
+          const input = document.getElementById(this.dataset.target);
+          const field = this.closest(".input-field");
+
+          // Blink animation
+          this.classList.add("blink");
+
+          // Wave reveal
+          field.classList.add("reveal");
+
+          if (input.type === "password") {
+            input.type = "text";
+            this.classList.replace("fa-eye", "fa-eye-slash");
+          } else {
+            input.type = "password";
+            this.classList.replace("fa-eye-slash", "fa-eye");
+          }
+
+          setTimeout(() => {
+            this.classList.remove("blink");
+            field.classList.remove("reveal");
+          }, 600);
+        });
+      });
+    </script>
+    <script type="module">
+      import { Application } from "https://cdn.jsdelivr.net/npm/@splinetool/runtime@latest/build/runtime.js";
+
+      const canvas = document.getElementById("canvas3d");
+      const app = new Application(canvas);
+      app.load("https://prod.spline.design/KTmx4K4gA6H6VEtP/scene.splinecode");
+    </script>
+  </body>
+</html>

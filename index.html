@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plant AI</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app" class="app-container">
+      <!-- Animated Background -->
+      <div id="animated-background" class="animated-background"></div>
+
+      <!-- Sidebar -->
+      <aside id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+          <div class="logo-section">
+            <div class="logo-icon animate-glow-pulse">
+              <svg
+                class="leaf-icon animate-leaf-sway"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"
+                ></path>
+                <path
+                  d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"
+                ></path>
+              </svg>
+              <div class="shimmer-overlay animate-shimmer"></div>
+            </div>
+            <div class="logo-text">
+              <h2 class="gradient-text">Plant AI</h2>
+              <p class="tagline animate-fade-in">Ahli Botani Digital Anda</p>
+            </div>
+          </div>
+          <button
+            id="new-chat-btn"
+            class="btn btn-primary new-chat-btn hover-lift"
+          >
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            New Chat
+          </button>
+        </div>
+
+        <div class="quick-actions">
+          <p class="section-label">Quick Actions</p>
+          <button
+            class="action-btn hover-lift animate-slide-in-left"
+            data-view="health"
+            style="animation-delay: 100ms"
+          >
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M9 11l3 3L22 4"></path>
+              <path
+                d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"
+              ></path>
+            </svg>
+            Klasifikasi Tanaman
+          </button>
+          <button
+            class="action-btn hover-lift animate-slide-in-left"
+            data-view="camera"
+            style="animation-delay: 0ms"
+          >
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"
+              ></path>
+              <circle cx="12" cy="13" r="3"></circle>
+            </svg>
+            Identifikasi Tanaman
+          </button>
+          <button
+            class="action-btn hover-lift animate-slide-in-left"
+            data-view="chat"
+            style="animation-delay: 100ms"
+          >
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <!-- Chat bubble -->
+              <path
+                d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"
+              />
+
+              <!-- AI dots -->
+              <circle cx="9" cy="11" r="1.2" />
+              <circle cx="12" cy="11" r="1.2" />
+              <circle cx="15" cy="11" r="1.2" />
+            </svg>
+
+            Kosultasi AI
+          </button>
+          <button
+            class="action-btn hover-lift animate-slide-in-left"
+            data-view="tips"
+            style="animation-delay: 200ms"
+          >
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"
+              ></path>
+            </svg>
+            Tips Perawatan
+          </button>
+        </div>
+
+        <div class="chat-history">
+          <p class="section-label">Obrolan Anda</p>
+          <div id="chat-list" class="chat-list"></div>
+        </div>
+
+        <div class="sidebar-footer">
+          <div id="user-section" class="user-section">
+            <div class="status-dot animate-breathe"></div>
+            <span class="status-text animate-text-reveal"
+              >Pakar Tanaman Berbasis-AI</span
+            >
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Header -->
+        <header class="header glass animate-fade-in">
+          <div class="header-left">
+            <button id="mobile-menu-btn" class="icon-btn md-hidden hover-scale">
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M4 6h16M4 12h16M4 18h16"></path>
+              </svg>
+            </button>
+            <button id="sidebar-toggle" class="icon-btn md-visible hover-scale">
+              <svg
+                id="sidebar-toggle-icon"
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M18 6 6 18M6 6l12 12"></path>
+              </svg>
+            </button>
+            <div class="header-logo">
+              <div class="header-logo-icon animate-glow-pulse hover-scale">
+                <svg
+                  class="leaf-icon animate-leaf-sway"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"
+                  ></path>
+                  <path
+                    d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"
+                  ></path>
+                </svg>
+              </div>
+              <h1 class="header-title gradient-text">Plant AI</h1>
+            </div>
+          </div>
+
+          <div class="header-nav">
+            <button class="nav-btn hover-lift" data-view="health">
+              Health Check
+            </button>
+            <button class="nav-btn hover-lift" data-view="camera">
+              Identify
+            </button>
+            <button class="nav-btn active hover-lift" data-view="chat">
+              Chat
+            </button>
+            <button class="nav-btn hover-lift" data-view="tips">
+              Care Tips
+            </button>
+          </div>
+
+          <div class="header-right">
+            <a
+              href="login.html"
+              style="
+                text-decoration: none;
+                color: inherit;
+                display: inline-block;
+              "
+            >
+              <button
+                id="auth-btn"
+                class="btn btn-outline hover-lift hover-glow"
+              >
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"
+                  ></path>
+                </svg>
+                <span class="btn-text">Sign In</span>
+              </button>
+            </a>
+            <div id="user-profile-btn" class="user-profile-btn hidden"></div>
+          </div>
+        </header>
+
+        <!-- Content Views -->
+        <div id="content-area" class="content-area">
+          <!-- Chat View (Default) -->
+          <div id="chat-view" class="view active"></div>
+
+          <!-- Camera View -->
+          <div id="camera-view" class="view"></div>
+
+          <!-- Health Check View -->
+          <div id="health-view" class="view"></div>
+
+          <!-- Care Tips View -->
+          <div id="tips-view" class="view"></div>
+
+          <!-- Plant Details View -->
+          <div id="details-view" class="view"></div>
+        </div>
+      </main>
+
+      <!-- Mobile Sidebar Overlay -->
+      <div id="mobile-overlay" class="mobile-overlay hidden"></div>
+
+      <!-- Auth Modal -->
+      <div id="auth-modal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content"></div>
+      </div>
+
+      <!-- User Profile Dropdown -->
+      <div id="user-dropdown" class="dropdown hidden"></div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
